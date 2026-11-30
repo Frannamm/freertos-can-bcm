@@ -49,6 +49,37 @@
 modules.order
 Module.symvers
 Mkfile.old
+
+# ---------- STM32CubeIDE ----------
+stm32_node/Debug/
+stm32_node/Release/
+stm32_node/.settings/
+*.o
+*.d
+*.su
+*.cyclo
+*.elf
+*.map
+*.list
+*.bin
+*.hex
+
+# ---------- ESP-IDF ----------
+esp32_node/build/
+esp32_node/sdkconfig
+esp32_node/sdkconfig.old
+esp32_node/managed_components/
+esp32_node/dependencies.lock
+
+# ---------- Editors, OS, misc ----------
+.vscode/
+.idea/
+.metadata/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+*.log
 dkms.conf
 
 # debug information files
