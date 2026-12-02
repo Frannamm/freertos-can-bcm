@@ -115,7 +115,7 @@ const osThreadAttr_t CanRxTask_attributes = {
 };
 /* Definitions for CanRxQueue */
 osMessageQueueId_t CanRxQueueHandle;
-uint8_t CanRxQueueBuffer[ 16 * sizeof( uint16_t ) ];
+uint8_t CanRxQueueBuffer[ 16 * 16 ];
 osStaticMessageQDef_t CanRxQueueControlBlock;
 const osMessageQueueAttr_t CanRxQueue_attributes = {
   .name = "CanRxQueue",
@@ -126,7 +126,7 @@ const osMessageQueueAttr_t CanRxQueue_attributes = {
 };
 /* Definitions for CanTxQueue */
 osMessageQueueId_t CanTxQueueHandle;
-uint8_t CanTxQueueBuffer[ 8 * sizeof( uint16_t ) ];
+uint8_t CanTxQueueBuffer[ 8 * 1 ];
 osStaticMessageQDef_t CanTxQueueControlBlock;
 const osMessageQueueAttr_t CanTxQueue_attributes = {
   .name = "CanTxQueue",
@@ -137,7 +137,7 @@ const osMessageQueueAttr_t CanTxQueue_attributes = {
 };
 /* Definitions for LogQueue */
 osMessageQueueId_t LogQueueHandle;
-uint8_t LogQueueBuffer[ 10 * sizeof( uint64_t ) ];
+uint8_t LogQueueBuffer[ 10 * 48 ];
 osStaticMessageQDef_t LogQueueControlBlock;
 const osMessageQueueAttr_t LogQueue_attributes = {
   .name = "LogQueue",
@@ -292,13 +292,13 @@ int main(void)
 
   /* Create the queue(s) */
   /* creation of CanRxQueue */
-  CanRxQueueHandle = osMessageQueueNew (16, sizeof(uint16_t), &CanRxQueue_attributes);
+  CanRxQueueHandle = osMessageQueueNew (16, 16, &CanRxQueue_attributes);
 
   /* creation of CanTxQueue */
-  CanTxQueueHandle = osMessageQueueNew (8, sizeof(uint16_t), &CanTxQueue_attributes);
+  CanTxQueueHandle = osMessageQueueNew (8, 1, &CanTxQueue_attributes);
 
   /* creation of LogQueue */
-  LogQueueHandle = osMessageQueueNew (10, sizeof(uint64_t), &LogQueue_attributes);
+  LogQueueHandle = osMessageQueueNew (10, 48, &LogQueue_attributes);
 
   /* USER CODE BEGIN RTOS_QUEUES */
   /* add queues, ... */
