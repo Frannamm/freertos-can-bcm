@@ -9,9 +9,9 @@ exchange data over a 500 kbit/s CAN bus.
 
 | Member | Role | Area |
 |---|---|---|
-| [Name A] | STM32 core | CubeMX/.ioc, CAN driver, Rx/Tx tasks, Signal DB, integration |
-| [Name B] | ESP32 dashboard | TWAI, Rx/Ui/Display tasks, I2C display, timeout check |
-| [Name C] | Application logic and quality | Sensor/Control/Log tasks, tests, MISRA review, report |
+| Frannamm | STM32 core | CubeMX/.ioc, CAN driver, Rx/Tx tasks, Signal DB, integration |
+| Aurora | ESP32 dashboard | TWAI, Rx/Ui/Display tasks, I2C display, timeout check |
+| basilus00 | Application logic and quality | Sensor/Control/Log tasks, tests, MISRA review, report |
 
 ## What it does
 
