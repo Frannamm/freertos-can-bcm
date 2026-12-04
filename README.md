@@ -46,12 +46,11 @@ All RTOS objects on the STM32 use static allocation.
 
 ## Repository layout
 
-```
-shared/        can_protocol.h (used by both nodes)
-stm32_node/    STM32CubeIDE project
-esp32_node/    ESP-IDF project
-docs/          diagrams, task tables, test plan and results, MISRA record
-```
+    .github/       CODEOWNERS
+    shared/        Shared CAN protocol
+    stm32_node/    STM32CubeIDE project
+    .gitignore     Git ignore rules
+    README.md      Project documentation
 
 ## Build: STM32
 
@@ -68,11 +67,7 @@ docs/          diagrams, task tables, test plan and results, MISRA record
 
 ## Working rules
 
-- Work on your own branch, open a pull request, and have someone else review it.
-- Only the STM32 core owner edits `.ioc`, `main.c`, `freertos.c`.
-- Changes to `shared/can_protocol.h` need the agreement of all three members.
-- Each member uses their own Git name and their own GitHub noreply email.
-- Do not commit build outputs (`Debug/`, `build/`, `.elf`).
+Repository collaboration rules are enforced through the GitHub branch ruleset protecting `main` and the `.github/CODEOWNERS` file.
 
 ## Coding standard
 
