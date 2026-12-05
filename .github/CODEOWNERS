@@ -2,6 +2,7 @@
 stm32_node/ECU_CanNetwork.ioc       @Frannamm
 stm32_node/Core/Src/main.c          @Frannamm
 stm32_node/Core/Src/freertos.c      @Frannamm
+esp32_node                          @arwa204
 
 # Shared CAN protocol – all team members
 shared/can_protocol.h               @Frannamm @arwa204 @basilus00
