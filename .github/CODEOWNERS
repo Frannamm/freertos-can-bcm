@@ -1,0 +1,7 @@
+# STM32 core files
+stm32_node/ECU_CanNetwork.ioc       @Frannamm
+stm32_node/Core/Src/main.c          @Frannamm
+stm32_node/Core/Src/freertos.c      @Frannamm
+
+# Shared CAN protocol – all team members
+shared/can_protocol.h               @Frannamm @arwa204 @basilus00
