@@ -22,7 +22,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "signal_db.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -265,7 +265,10 @@ int main(void)
   SignalDbMutexHandle = osMutexNew(&SignalDbMutex_attributes);
 
   /* USER CODE BEGIN RTOS_MUTEX */
-  /* add mutexes, ... */
+  if (SigDB_Init(SignalDbMutexHandle) == false)
+  {
+      Error_Handler();
+  }
   /* USER CODE END RTOS_MUTEX */
 
   /* Create the semaphores(s) */
@@ -622,6 +625,9 @@ void StartCanTxTask(void *argument)
 void StartControlTask(void *argument)
 {
   /* USER CODE BEGIN StartControlTask */
+  SignalData_t copy;
+  (void)SigDB_SetInputs(42U, 3U);
+  (void)SigDB_GetSnapshot(&copy);
   /* Infinite loop */
   for(;;)
   {
