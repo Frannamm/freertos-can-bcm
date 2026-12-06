@@ -24,6 +24,8 @@
 /* USER CODE BEGIN Includes */
 #include "signal_db.h"
 #include "can_driver.h"
+#include "app_can_rx.h"
+
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -649,8 +651,9 @@ void StartCanRxTask(void *argument)
   /* USER CODE BEGIN StartCanRxTask */
   if (CanDrv_Init(&hcan1, CanRxQueueHandle, TxMailboxSemHandle) == false)
   {
-	  Error_Handler();
+      Error_Handler();
   }
+  AppCanRx_Run(CanRxQueueHandle);
   /* Infinite loop */
   for(;;)
   {
