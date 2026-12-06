@@ -25,7 +25,11 @@
 #include "signal_db.h"
 #include "can_driver.h"
 #include "app_can_rx.h"
-
+#include "app_types.h"
+#include "app_can_tx.h"
+#include "app_sensor.h"
+#include "app_control.h"
+#include "app_log.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -307,8 +311,10 @@ int main(void)
   LogQueueHandle = osMessageQueueNew (10, 48, &LogQueue_attributes);
 
   /* USER CODE BEGIN RTOS_QUEUES */
-  /* add queues, ... */
-  /* USER CODE END RTOS_QUEUES */
+  if (AppLog_Init(LogQueueHandle, &huart2) == false)
+  {
+      Error_Handler();
+  }  /* USER CODE END RTOS_QUEUES */
 
   /* Create the thread(s) */
   /* creation of LogTask */
@@ -574,6 +580,7 @@ static void MX_GPIO_Init(void)
 void StartLogTask(void *argument)
 {
   /* USER CODE BEGIN 5 */
+	AppLog_Run();
   /* Infinite loop */
   for(;;)
   {
@@ -592,6 +599,7 @@ void StartLogTask(void *argument)
 void StartSensorTask(void *argument)
 {
   /* USER CODE BEGIN StartSensorTask */
+	AppSensor_Run(&hadc1);
   /* Infinite loop */
   for(;;)
   {
@@ -610,6 +618,7 @@ void StartSensorTask(void *argument)
 void StartCanTxTask(void *argument)
 {
   /* USER CODE BEGIN StartCanTxTask */
+	AppCanTx_Run(CanTxQueueHandle, Timer20msHandle, Timer100msHandle);
   /* Infinite loop */
   for(;;)
   {
@@ -628,9 +637,7 @@ void StartCanTxTask(void *argument)
 void StartControlTask(void *argument)
 {
   /* USER CODE BEGIN StartControlTask */
-  SignalData_t copy;
-  (void)SigDB_SetInputs(42U, 3U);
-  (void)SigDB_GetSnapshot(&copy);
+	AppControl_Run(CourtesyTimerHandle, SystemEventsHandle);
   /* Infinite loop */
   for(;;)
   {
@@ -666,7 +673,7 @@ void StartCanRxTask(void *argument)
 void CallbackTimer20(void *argument)
 {
   /* USER CODE BEGIN CallbackTimer20 */
-
+	(void)AppCanTx_Request(TXREQ_VEHICLE_STATUS);
   /* USER CODE END CallbackTimer20 */
 }
 
@@ -674,7 +681,7 @@ void CallbackTimer20(void *argument)
 void CallbackTimer100(void *argument)
 {
   /* USER CODE BEGIN CallbackTimer100 */
-
+	(void)AppCanTx_Request(TXREQ_HEARTBEAT);
   /* USER CODE END CallbackTimer100 */
 }
 
@@ -682,7 +689,7 @@ void CallbackTimer100(void *argument)
 void CallbackCourtesyTimer(void *argument)
 {
   /* USER CODE BEGIN CallbackCourtesyTimer */
-
+	(void)osEventFlagsSet(SystemEventsHandle, EVT_COURTESY_EXPIRED);
   /* USER CODE END CallbackCourtesyTimer */
 }
 
