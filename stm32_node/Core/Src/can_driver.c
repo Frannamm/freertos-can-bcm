@@ -31,7 +31,7 @@ bool CanDrv_Init(CAN_HandleTypeDef *hcan,
         sTxSem   = txSem;
 
         /* Accept every standard frame into FIFO0 (narrow it later). */
-        filter.FilterBank           = 0U;
+        filter.FilterBank           = 14U;
         filter.FilterMode           = CAN_FILTERMODE_IDMASK;
         filter.FilterScale          = CAN_FILTERSCALE_32BIT;
         filter.FilterIdHigh         = 0U;
